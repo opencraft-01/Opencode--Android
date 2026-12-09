@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark shell, matches the original Capacitor AppTheme.NoActionBar. -->
+    <style name="Theme.Dsh" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dsh_background</item>
+        <item name="android:statusBarColor">@color/dsh_background</item>
+        <item name="android:navigationBarColor">@color/dsh_background</item>
+        <item name="android:colorAccent">@color/dsh_accent</item>
+    </style>
+
+    <!-- Launch / splash theme (#0B0E14 background, launcher foreground icon). -->
+    <style name="Theme.Dsh.Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/dsh_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Dsh</item>
+    </style>
+</resources>
