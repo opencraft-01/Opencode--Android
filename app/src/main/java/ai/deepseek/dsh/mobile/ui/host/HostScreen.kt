@@ -74,7 +74,7 @@ fun HostScreen(url: String, onChangeHost: () -> Unit) {
     }
 
     val webView = remember {
-        WebView(context).apply {
+        WebView(context).apply webview@ {
             setBackgroundColor(0xFF0B0E14.toInt())
             settings.apply {
                 javaScriptEnabled = true
@@ -86,7 +86,7 @@ fun HostScreen(url: String, onChangeHost: () -> Unit) {
             }
             CookieManager.getInstance().apply {
                 setAcceptCookie(true)
-                setAcceptThirdPartyCookies(this@apply, true)
+                setAcceptThirdPartyCookies(this@webview, true)
             }
             WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
 
