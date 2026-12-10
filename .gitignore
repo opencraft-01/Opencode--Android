@@ -1,40 +1,61 @@
-# Gradle files
-.gradle/
-build/
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# Local configuration file (sdk path, etc)
-local.properties
+# dependencies
+node_modules/
 
-# Log/OS Files
-*.log
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+# Native
+.kotlin/
+*.orig.*
 *.jks
-*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# Metro
+.metro-health-check*
 
-# Android Profiling
-*.hprof
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+
+*.apk
+
+# Local Expo module Android build output
+/modules/*/android/build/
+/modules/*/android/.gradle/
+
+# Fetched agent skills (reproducible from skills-lock.json)
+.agents/skills/
+
+# EAS local builds (kept on /home disk, not /tmp tmpfs)
+.eas-local/
+dist-eas/
 
 # Signing material (never commit)
-keystore.properties
 release.keystore
-*.jks
-*.keystore
+keystore.properties

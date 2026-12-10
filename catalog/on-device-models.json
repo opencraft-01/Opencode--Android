@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "gemma-e2b",
+      "name": "Gemma 4 E2B",
+      "parameterCount": "2.3B",
+      "quantization": "mixed-2/4/8-bit",
+      "downloadUrl": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
+      "sha256": "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+      "sizeBytes": 2588147712,
+      "contextWindow": 32000,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 8000000000,
+      "minRamBasis": "published-minimum",
+      "minRamSource": "https://github.com/google-ai-edge/gallery/blob/main/model_allowlists/1_0_15.json",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Gemma",
+      "capabilities": {
+        "tools": true,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "gemma-e4b",
+      "name": "Gemma 4 E4B",
+      "parameterCount": "4.5B",
+      "quantization": "mixed-4/8-bit",
+      "downloadUrl": "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm",
+      "sha256": "0b2a8980ce155fd97673d8e820b4d29d9c7d99b8fa6806f425d969b145bd52e0",
+      "sizeBytes": 3659530240,
+      "contextWindow": 32000,
+      "lowMemoryContextWindow": 4096,
+      "minRamBytes": 12000000000,
+      "minRamBasis": "published-minimum",
+      "minRamSource": "https://github.com/google-ai-edge/gallery/blob/main/model_allowlists/1_0_15.json",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Gemma",
+      "capabilities": {
+        "tools": true,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "qwen3-0.6b",
+      "name": "Qwen3 0.6B",
+      "parameterCount": "0.6B",
+      "quantization": "mixed-int4",
+      "downloadUrl": "https://huggingface.co/litert-community/Qwen3-0.6B/resolve/7c650468cc1598861b1a0deb0ab25be6b20cab13/qwen3_0_6b_mixed_int4.litertlm",
+      "sha256": "7900eb4e7362d88c58782c6f9999bb7a129e03544aa98b8f338ea0cc5d8c22c1",
+      "sizeBytes": 497516544,
+      "contextWindow": 2048,
+      "lowMemoryContextWindow": 2048,
+      "backend": "cpu",
+      "minRamBytes": 6000000000,
+      "minRamBasis": "benchmark-derived",
+      "minRamSource": "https://huggingface.co/litert-community/Qwen3-0.6B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen3 1.7B",
+      "parameterCount": "1.7B",
+      "quantization": "dynamic-int8",
+      "downloadUrl": "https://huggingface.co/litert-community/Qwen3-1.7B/resolve/d6678881da6181864bbc893c80e10aa1ee0d3731/Qwen3_1.7B.litertlm",
+      "sha256": "362ec1c906a49bbe1e68b118fdb789b70a713063b00ac914043cbda03bcf3d9a",
+      "sizeBytes": 2056729520,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 4096,
+      "minRamBytes": 8000000000,
+      "minRamBasis": "analogous-model-derived",
+      "minRamSource": "https://huggingface.co/litert-community/Qwen3-1.7B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "qwen3-4b",
+      "name": "Qwen3 4B",
+      "parameterCount": "4B",
+      "quantization": "mixed-int4",
+      "downloadUrl": "https://huggingface.co/litert-community/Qwen3-4B/resolve/a45912eb8a7b33d6cb92aac6a08524b9463faec0/qwen3_4b_mixed_int4.litertlm",
+      "sha256": "569fe029f51e55b6377f98ebd7f6d26431bc73e1d632034f5389f2fd720da701",
+      "sizeBytes": 2659053760,
+      "contextWindow": 2048,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 8000000000,
+      "minRamBasis": "benchmark-derived",
+      "minRamSource": "https://huggingface.co/litert-community/Qwen3-4B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4 Mini",
+      "parameterCount": "3.8B",
+      "quantization": "int8",
+      "downloadUrl": "https://huggingface.co/litert-community/Phi-4-mini-instruct/resolve/main/Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+      "sha256": "7764d4deb53800578307be33039476b38a6c370fff71bedb3c0552563e23ab02",
+      "sizeBytes": 3910090752,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 4096,
+      "minRamBytes": 6000000000,
+      "minRamBasis": "published-minimum",
+      "minRamSource": "https://github.com/google-ai-edge/gallery/blob/main/model_allowlists/1_0_9.json",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "MIT",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "qwen2.5-1.5b",
+      "name": "Qwen2.5 1.5B Instruct",
+      "parameterCount": "1.5B",
+      "quantization": "dynamic-int8",
+      "downloadUrl": "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/main/Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm",
+      "sha256": "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e",
+      "sizeBytes": 1597922856,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 6000000000,
+      "minRamBasis": "published-minimum",
+      "minRamSource": "https://github.com/google-ai-edge/gallery/blob/main/model_allowlists/1_0_15.json",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "deepseek-r1-1.5b",
+      "name": "DeepSeek R1 Distill Qwen 1.5B",
+      "parameterCount": "1.5B",
+      "quantization": "dynamic-int8",
+      "downloadUrl": "https://huggingface.co/litert-community/DeepSeek-R1-Distill-Qwen-1.5B/resolve/main/DeepSeek-R1-Distill-Qwen-1.5B_multi-prefill-seq_q8_ekv4096.litertlm",
+      "sha256": "69b35f01759eed765641ab4af589bbe98131fd2825662a086d9037409b8c1295",
+      "sizeBytes": 1833451520,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 6000000000,
+      "minRamBasis": "published-minimum",
+      "minRamSource": "https://github.com/google-ai-edge/gallery/blob/main/model_allowlists/1_0_15.json",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "MIT",
+      "capabilities": {
+        "tools": false,
+        "reasoning": true
+      }
+    },
+    {
+      "id": "deepseek-r1-7b",
+      "name": "DeepSeek R1 Distill Qwen 7B",
+      "parameterCount": "7B",
+      "quantization": "int4-block32",
+      "downloadUrl": "https://huggingface.co/litert-community/DeepSeek-R1-Distill-Qwen-7B/resolve/c024210f63e3a515a02a2265c34fddb863d43f5c/DeepSeek-R1-Distill-Qwen-7B_q4_block32_ekv4096.litertlm",
+      "sha256": "050787a59d80acf064ed71209e45a28a7ae734a06f409f271751f254643216e1",
+      "sizeBytes": 4533682160,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 12000000000,
+      "minRamBasis": "analogous-model-derived",
+      "minRamSource": "https://huggingface.co/litert-community/DeepSeek-R1-Distill-Qwen-7B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "MIT",
+      "capabilities": {
+        "tools": false,
+        "reasoning": true
+      }
+    },
+    {
+      "id": "smollm3-3b",
+      "name": "SmolLM3 3B",
+      "parameterCount": "3B",
+      "quantization": "int4-block32",
+      "downloadUrl": "https://huggingface.co/litert-community/SmolLM3-3B/resolve/076e556bbbeb613fcbdb7308e771e503f390f094/SmolLM3-3B_q4_block32_ekv4096.litertlm",
+      "sha256": "bdd7eb05b6764fb5a5173bdbdd59354a26f66e4c20b040f0d3da3532071d18f6",
+      "sizeBytes": 2004633520,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 8000000000,
+      "minRamBasis": "benchmark-derived",
+      "minRamSource": "https://huggingface.co/litert-community/SmolLM3-3B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": false
+      }
+    },
+    {
+      "id": "lfm2.5-1.2b",
+      "name": "LFM 2.5 1.2B Thinking",
+      "parameterCount": "1.2B",
+      "quantization": "int4",
+      "downloadUrl": "https://huggingface.co/litert-community/LFM2.5-1.2B-Thinking/resolve/4a05a0821a59a9382cf2094a26b9509c99aa2ad6/LFM2.5-1.2B-Thinking_int4.litertlm",
+      "sha256": "da3c0ad154b78f33537b117fbe747cc1d4fd3507479002b159998f4023f32a84",
+      "sizeBytes": 736015744,
+      "contextWindow": 4096,
+      "lowMemoryContextWindow": 2048,
+      "backend": "cpu",
+      "minRamBytes": 6000000000,
+      "minRamBasis": "benchmark-derived",
+      "minRamSource": "https://huggingface.co/litert-community/LFM2.5-1.2B-Thinking",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "LFM Open License v1.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": true
+      }
+    },
+    {
+      "id": "lfm3-1.7b",
+      "name": "LFM3 1.7B",
+      "parameterCount": "1.7B",
+      "quantization": "mixed int4 (int8 rest)",
+      "downloadUrl": "https://huggingface.co/litert-community/LFM3-1.7B-LiteRT/resolve/3d9ed9597b3aa2f806c3b9403155e4da7d01e639/LFM3-1.7B_mixed_int4_ekv2048.litertlm",
+      "sha256": "0400d8ffdb00e4bbe1209120e2c7baf05322a8c900839b0a94cc28f599011196",
+      "sizeBytes": 1441620928,
+      "contextWindow": 2048,
+      "lowMemoryContextWindow": 2048,
+      "backend": "auto",
+      "minRamBytes": 8000000000,
+      "minRamBasis": "benchmark-derived",
+      "minRamSource": "https://huggingface.co/litert-community/LFM3-1.7B-LiteRT",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "LFM Open License v1.0",
+      "capabilities": {
+        "tools": false,
+        "reasoning": true
+      }
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen3 8B",
+      "parameterCount": "8B",
+      "quantization": "mixed-int4",
+      "downloadUrl": "https://huggingface.co/litert-community/Qwen3-8B/resolve/main/qwen3_8b_mixed_int4.litertlm",
+      "sha256": "cb4e6d0de4bbf6656d177812cf0c6a983967dedd17e7f88e84b901c3a9862a42",
+      "sizeBytes": 4887412736,
+      "contextWindow": 2048,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 12000000000,
+      "minRamBasis": "analogous-model-derived",
+      "minRamSource": "https://huggingface.co/litert-community/Qwen3-8B",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Apache-2.0",
+      "capabilities": {
+        "tools": true,
+        "reasoning": true
+      }
+    },
+    {
+      "id": "gemma-4-12b",
+      "name": "Gemma 4 12B",
+      "parameterCount": "12B",
+      "quantization": "mixed-4/8-bit",
+      "downloadUrl": "https://huggingface.co/litert-community/gemma-4-12B-it-litert-lm/resolve/main/gemma-4-12B-it.litertlm",
+      "sha256": "58fd31b778ca2c21c80d634fb34fc5a89d11d563a38dfd3cbf1b40dbf252a8b6",
+      "sizeBytes": 6883278368,
+      "contextWindow": 32000,
+      "lowMemoryContextWindow": 2048,
+      "minRamBytes": 16000000000,
+      "minRamBasis": "analogous-model-derived",
+      "minRamSource": "https://huggingface.co/litert-community/gemma-4-12B-it-litert-lm",
+      "supportedPlatforms": ["ios", "android"],
+      "license": "Gemma",
+      "capabilities": {
+        "tools": true,
+        "reasoning": false
+      }
+    }
+  ]
+}

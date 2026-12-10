@@ -1,4 +1,4 @@
-name: Build Signed Release APK
+name: Build Signed APK
 
 on:
   push:
@@ -8,10 +8,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build, sign and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
@@ -23,21 +28,43 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Set up Android SDK
         run: |
           set -euo pipefail
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "::error::sdkmanager not found under $ANDROID_HOME"
-            exit 1
-          fi
           echo "Using $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          for pkg in \
+            "platform-tools" \
+            "platforms;android-36" "platforms;android-35" \
+            "build-tools;36.0.0" "build-tools;35.0.0" \
+            "ndk;27.1.12297006" "ndk;27.0.12077973" \
+            "cmake;3.22.1"; do
+            "$SDKMANAGER" --install "$pkg" > /dev/null 2>&1 && echo "installed $pkg" || echo "skipped $pkg"
+          done
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+
+      - name: Generate the Android project
+        env:
+          CI: '1'
+          EXPO_NO_TELEMETRY: '1'
+        run: npx expo prebuild --platform android --no-install
 
       - name: Restore signing keystore from repository secrets
         env:
@@ -50,8 +77,6 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-
-          # Accept either secret naming convention, whichever the repo uses.
           KEYSTORE_B64="${KEYSTORE_FILE:-${SIGNING_KEY:-}}"
           STORE_PASSWORD="${KEYSTORE_PASSWORD:-${KEY_STORE_PASSWORD:-}}"
           KEY_ALIAS_VALUE="${KEY_ALIAS:-${ALIAS:-}}"
@@ -66,63 +91,65 @@ jobs:
             exit 1
           fi
 
-          # Secret may be plain base64 or a full data URI.
           echo "$KEYSTORE_B64" | sed 's/^data:[^,]*,//' | base64 -d > release.keystore
+          echo "Keystore restored ($(wc -c < release.keystore) bytes)"
+          echo "KEYSTORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS_VALUE=$KEY_ALIAS_VALUE" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD_VALUE=$KEY_PASSWORD_VALUE" >> "$GITHUB_ENV"
 
-          cat > keystore.properties <<EOF
-          storeFile=release.keystore
-          storePassword=${STORE_PASSWORD}
-          keyAlias=${KEY_ALIAS_VALUE}
-          keyPassword=${KEY_PASSWORD_VALUE}
-          EOF
-
-          echo "Keystore restored ($(wc -c < release.keystore) bytes), alias: $KEY_ALIAS_VALUE"
-
-      - name: Build signed release APKs
+      - name: Build signed release APK (arm64-v8a + x86_64)
         run: |
           set -euo pipefail
-          chmod +x ./gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleRelease --no-daemon --max-workers=4 \
+            -PreactNativeArchitectures=arm64-v8a,x86_64 \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.keystore" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS_VALUE" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD_VALUE"
 
-      - name: Verify the APKs are signed
+      - name: Collect and verify APKs
         run: |
           set -euo pipefail
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
           shopt -s nullglob
-          APKS=(app/build/outputs/apk/release/*.apk)
+          APKS=(android/app/build/outputs/apk/release/*.apk)
           if [ ${#APKS[@]} -eq 0 ]; then
             echo "::error::No APK produced."
             exit 1
           fi
+          VERSION=$(node -p "require('./package.json').version")
+          mkdir -p out
+          i=0
           for apk in "${APKS[@]}"; do
             echo "== $apk"
             "$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | head -n 5
+            i=$((i+1))
+            cp "$apk" "out/mobile-agent-${VERSION}-$(basename "$apk" .apk).apk"
           done
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          ls -lh out
 
-      - name: Show APK list
-        run: ls -lh app/build/outputs/apk/release/
-
-      - name: Upload APKs as build artifacts
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: signed-release-apks
-          path: app/build/outputs/apk/release/*.apk
+          name: signed-apks
+          path: out/*.apk
           if-no-files-found: error
 
       - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Build ${{ github.run_number }} (${{ github.sha }})
+          name: Mobile Agent v${{ env.VERSION }} (build ${{ github.run_number }})
           body: |
-            Automatic build from commit ${{ github.sha }}.
+            Built from commit ${{ github.sha }} and signed with the repository keystore.
 
-            APKs (signed with the repository signing secrets):
-            - `app-arm64-v8a-release.apk` — arm64 phones/tablets
-            - `app-x86_64-release.apk` — x86_64 emulators and devices
-          files: app/build/outputs/apk/release/*.apk
+            - `mobile-agent-${{ env.VERSION }}-app-release.apk` — one APK containing both arm64-v8a and x86_64 native libraries.
+          files: out/*.apk
           fail_on_unmatched_files: true
 
-      - name: Remove keystore and credentials
+      - name: Remove keystore
         if: always()
-        run: rm -f release.keystore keystore.properties
+        run: rm -f release.keystore
