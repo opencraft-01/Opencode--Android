@@ -1,8 +1,9 @@
 package ai.deepseek.dsh.mobile
 
-import ai.deepseek.dsh.mobile.ui.connect.ConnectActions
-import ai.deepseek.dsh.mobile.ui.connect.ConnectScreen
-import ai.deepseek.dsh.mobile.ui.host.HostScreen
+import ai.deepseek.dsh.mobile.ui.chat.ChatActions
+import ai.deepseek.dsh.mobile.ui.chat.ChatScreen
+import ai.deepseek.dsh.mobile.ui.setup.SetupActions
+import ai.deepseek.dsh.mobile.ui.setup.SetupScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -42,19 +43,33 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DshApp(vm: MainViewModel = viewModel()) {
     val screen by vm.screen.collectAsStateWithLifecycle()
-    val ui by vm.ui.collectAsStateWithLifecycle()
+    val setup by vm.setup.collectAsStateWithLifecycle()
+    val chat by vm.chat.collectAsStateWithLifecycle()
 
-    when (val s = screen) {
-        Screen.Connect -> ConnectScreen(
-            state = ui,
-            actions = ConnectActions(
-                onInputChange = vm::onInputChange,
-                onConnect = vm::connect,
-                onOpenSaved = vm::openSaved,
-                onChangeHost = vm::changeHost,
-                onOpenAnyway = vm::openAnyway,
+    when (screen) {
+        Screen.Setup -> SetupScreen(
+            state = setup,
+            actions = SetupActions(
+                onProvider = vm::onProvider,
+                onBaseUrl = vm::onBaseUrl,
+                onApiKey = vm::onApiKey,
+                onModel = vm::onModel,
+                onFetchModels = vm::fetchModels,
+                onPickModel = vm::onPickModel,
+                onSave = vm::saveProfile,
+                onUseProfile = vm::useProfile,
+                onDeleteProfile = vm::deleteProfile,
+                onSkip = vm::skip,
             ),
         )
-        is Screen.Host -> HostScreen(url = s.url, onChangeHost = vm::backToConnect)
+
+        Screen.Chat -> ChatScreen(
+            state = chat,
+            actions = ChatActions(
+                onSend = vm::send,
+                onStop = vm::stop,
+                onOpenSetup = vm::openSetup,
+            ),
+        )
     }
 }
